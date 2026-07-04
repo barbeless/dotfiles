@@ -2,38 +2,21 @@ import Quickshell
 import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
+import "config.js" as Config
 
-PanelWindow {
+Item {
     id: root
 
-    screen: Quickshell.screens[1]
-    color: "transparent"
-    exclusionMode: ExclusionMode.Ignore
-
-    anchors.top: true
-    anchors.left: true
-
-    implicitHeight: 34
-    implicitWidth: row.implicitWidth + 20
-
-    property color bgColor: "#3c4841"
-    property color activeColor: "#e67e80"
-    property color inactiveColor: "#7fbbb3"
-
-    Rectangle {
-        anchors.fill: parent
-        radius: 14
-        color: root.bgColor
-        opacity: 0.95
-    }
+    implicitHeight: 20
+    implicitWidth: row.implicitWidth
+    width: implicitWidth
+    height: implicitHeight
 
     RowLayout {
         id: row
-        anchors.fill: parent
-        anchors.margins: 10
 
         Repeater {
-            model: 9
+            model: 8
 
             Text {
                 property var ws:
@@ -44,17 +27,13 @@ PanelWindow {
 
                 text: index + 1
 
-                color: isActive ? root.activeColor : root.inactiveColor
+                color: isActive ? Config.colors.red : Config.colors.blue
 
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: Hyprland.dispatch("workspace " + (index + 1))
+                font {
+                    family: Config.font.family
+                    pixelSize: 14
+                    bold: true
                 }
-		font {
-		  family: workspacePanel.fontFamily
-		  pixelSize: workspacePanel.fontSize
-		  bold: true
-		}
             }
         }
     }

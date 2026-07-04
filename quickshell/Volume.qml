@@ -2,37 +2,32 @@ import Quickshell
 import Quickshell.Services.Pipewire
 import QtQuick
 import QtQuick.Layouts
+import "config.js" as Config
 
-//PanelWindow {
-//    id: root
 Item {
   id: root  
-//    property int trayWidth: 0
-    property color bgColor: "#3c4841"
-    property color accentColor: "#7fbbb3"
 
-//    exclusionMode: ExclusionMode.Ignore
+    implicitWidth: volumeChanging ? 100 : textid.implicitWidth + 15
+    implicitHeight: 20
 
-//    anchors {
-//        top: true
-//        right: true
-//    }
-//
-//    screen: Quickshell.screens[1]
-//    margins.right: trayWidth + 2
+    property bool volumeChanging: false
 
-    implicitWidth: 100
-    implicitHeight: 34
-
-//    color: "transparent"
-//    mask: Region {}
+    Timer{
+      id: hideTimer
+      interval: 1000
+      onTriggered:  root.volumeChanging = false
+    }
 
     PwObjectTracker {
         objects: [Pipewire.defaultAudioSink]
     }
 
     Connections {
-        target: Pipewire.defaultAudioSink?.audio
+      target: Pipewire.defaultAudioSink?.audio
+      function onVolumeChanged() {
+	root.volumeChanging = true
+	hideTimer.restart()
+      }
     }
 
     property string volumeIcon: {
@@ -53,25 +48,26 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: height / 3
-        color: root.bgColor
+        color: "transparent"
 
         RowLayout {
             anchors.fill: parent
             anchors.leftMargin: 10
             anchors.rightMargin: 10
-            spacing: 8
 
-            Text {
+	    Text {
+	      id:textid
                 text: root.volumeIcon
-                color: root.accentColor
+                color: !Pipewire.defaultAudioSink?.audio || Pipewire.defaultAudioSink?.audio.muted ? Config.colors.red : Config.colors.blue
                 font.pixelSize: 16
             }
 
-            Rectangle {
+	    Rectangle {
+		visible: root.volumeChanging
                 Layout.fillWidth: true
                 implicitHeight: 10
 
-                color: "#E67E80"
+                color: Config.colors.bgred
                 radius: 12
 
                 Rectangle {
@@ -84,7 +80,7 @@ Item {
                     width: parent.width *
                            (Pipewire.defaultAudioSink?.audio?.volume ?? 0)
 
-                    color: "#83C092"
+                    color: Config.colors.aqua
                     radius: parent.radius
                 }
             }

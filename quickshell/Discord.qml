@@ -1,48 +1,33 @@
-import Quickshell
-import Quickshell.Hyprland
-import Quickshell.Services.Notifications
-import QtQuick
-Item{
-  id: item
-  implicitWidth: 34
-  implicitHeight: 34
+ import Quickshell.Hyprland
+ import QtQuick
+ import "config.js" as Config
 
-  QtObject{
-    id:discordState
-    property int count: 0
+ Item {
+   id: item
+   implicitWidth: 20
+   implicitHeight: 20
 
-    readonly property bool discordFocused:
-    (Hyprland.activeToplevel?.lastIpcObject?.class || "").toLowerCase().includes("discord")
-    onDiscordFocusedChanged: {
-      if (discordFocused) count = 0
-    }
-  }
-  NotificationServer{
-    id: notifServer
-    keepOnReload: false
-    bodySupported: true
-    imageSupported: true
-    onNotification: (notif) => {
-      notif.tracked = true;
-      if ((notif.appName || "").toLowerCase() === "discord" && ~!discordState.discordFocused)
-      discordState.count = 1;
-    }
-  }
-  Rectangle {
-      anchors.fill: parent
-      color: "#3c4841"
-      radius: 14
-      opacity: 0.95
-    Text {
-      anchors.centerIn: parent
+   readonly property bool discordFocused:
+   (Hyprland.activeToplevel?.lastIpcObject?.class || "").toLowerCase().includes("discord")
 
-      text: "󰙯"
-      color: discordState.count > 0 ? "#e67e80" : "#7fbbb3"
-      font {
-	family: "Cousine Nerd Font"
-	pixelSize: 16
-	bold: true
-      }
-    }
-  }
-}
+   onDiscordFocusedChanged: {
+     Notification.discordFocused = discordFocused;
+     if (discordFocused) Notification.clearDiscordUnread();
+   }
+
+     Text {
+       anchors.centerIn: parent
+       text: "󰙯" // your discord glyph
+       color: Notification.discordUnread > 0 ? Config.colors.red : Config.colors.aqua
+       font {
+	 family: Config.font.family
+	 pixelSize: 16
+	 bold: true
+       }
+     }
+
+     MouseArea {
+       anchors.fill: parent
+       onClicked: Notification.clearDiscordUnread()
+     }
+   }

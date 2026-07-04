@@ -110,8 +110,8 @@ hl.config({
     },
 
     decoration = {
-        rounding       =0,
-        rounding_power = 0,
+        rounding       =12,
+        rounding_power = 6,
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
@@ -204,8 +204,8 @@ hl.config({
 
 hl.config({
     input = {
-        kb_layout  = "us",
-        kb_variant = "",
+        kb_layout  = "us,ca",
+        kb_variant = ",multix",
         kb_model   = "",
         kb_options = "",
         kb_rules   = "",
@@ -338,7 +338,7 @@ hl.window_rule({
 })
 hl.on("hyprland.start",function()
   hl.exec_cmd(terminal)
-  hl.exec_cmd("qs & zen-browser & hyprpaper & discord & steam")
+  hl.exec_cmd("qs & zen-browser & hyprpaper & discord & steam & udiskie")
 end)
 hl.workspace_rule({workspace = "1", monitor = "DP-1", default = true})
 hl.workspace_rule({workspace = "2", monitor = "DP-2", default = true})
@@ -349,3 +349,4 @@ hl.bind(mainMod .. " + SHIFT + up", hl.dsp.workspace.move({ monitor = "+1" }))
 hl.bind(mainMod .. " + SHIFT + down", hl.dsp.workspace.move({ monitor = "-1" }))
 hl.bind(mainMod .. " + SHIFT + s", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
 hl.bind(mainMod .. " + l", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("hyprctl switchxkblayout current next"))
