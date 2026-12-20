@@ -19,6 +19,11 @@
        anchors.centerIn: parent
        text: "󰙯" // your discord glyph
        color: Notification.discordUnread > 0 ? Config.colors.red : Config.colors.aqua
+
+       Behavior on color {
+	 ColorAnimation {duration: 150}
+      }
+
        font {
 	 family: Config.font.family
 	 pixelSize: 16

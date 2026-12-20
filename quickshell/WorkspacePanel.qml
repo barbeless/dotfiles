@@ -16,7 +16,7 @@ Item {
         id: row
 
         Repeater {
-            model: 8
+            model: 9
 
             Text {
                 property var ws:

@@ -4,6 +4,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Effects
 import Quickshell.Services.Notifications
 import Quickshell.Services.Pipewire
 import Quickshell.Widgets
@@ -14,7 +15,7 @@ import "config.js" as Config
 Scope {
   id:scopeid
   PanelWindow {
-    screen: Quickshell.screens[1]
+    screen: Quickshell.screens[0]
     id: topbar
     color: "Transparent"
     implicitHeight: 30
@@ -25,6 +26,12 @@ Scope {
     Rectangle {
       anchors.fill: parent
       color: Config.colors.bg
+      layer.enabled: true
+      layer.effect: MultiEffect {
+	maskSource: holeItem
+	maskEnabled: true
+	maskInverted: true
+      }
     }
     Clock {
       id: clock
@@ -38,7 +45,7 @@ Scope {
       anchors.right: clock.left
       anchors.rightMargin: 8
       anchors.top: parent.top
-      anchors.topMargin: 6
+      anchors.topMargin: 4
     }
     Volume {
       id: volume

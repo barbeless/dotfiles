@@ -53,7 +53,7 @@ Item {
         RowLayout {
             anchors.fill: parent
             anchors.leftMargin: 10
-            anchors.rightMargin: 10
+	    anchors.rightMargin: 10
 
 	    Text {
 	      id:textid
@@ -69,7 +69,7 @@ Item {
 
                 color: Config.colors.bgred
                 radius: 12
-
+		
                 Rectangle {
                     anchors {
                         left: parent.left
@@ -81,7 +81,12 @@ Item {
                            (Pipewire.defaultAudioSink?.audio?.volume ?? 0)
 
                     color: Config.colors.aqua
-                    radius: parent.radius
+		    radius: parent.radius
+
+
+		    Behavior on width {
+		      NumberAnimation {duration: 150}
+		    }
                 }
             }
         }
